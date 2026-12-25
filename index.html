@@ -1,0 +1,1673 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Developer Portfolio</title>
+  <!-- Tailwind CSS & Lucide Icons -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #09090b;
+      color: #f4f4f5;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .bg-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .glass-card {
+      background: rgba(24, 24, 27, 0.65);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-card:hover {
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+    .ed-input {
+      width: 100%;
+      border-radius: 0.5rem;
+      border: 1px solid #27272a;
+      background-color: #18181b;
+      padding: 0.45rem 0.65rem;
+      color: #f4f4f5;
+      font-size: 0.8125rem;
+    }
+    .ed-input:focus {
+      outline: none;
+      border-color: #10b981;
+    }
+    .ed-mini-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.375rem;
+      border: 1px solid #27272a;
+      background-color: #18181b;
+      padding: 0.25rem 0.45rem;
+      font-size: 0.7rem;
+      color: #a1a1aa;
+      transition: all 0.15s ease;
+    }
+    .ed-mini-btn:hover:not(:disabled) {
+      color: #f4f4f5;
+      border-color: #3f3f46;
+      background-color: #27272a;
+    }
+    .ed-mini-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+    .cursor-blink {
+      animation: blink 1s infinite;
+    }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #09090b; }
+    ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+
+    /* Custom Corner-Bracket Crosshair Cursor (Desktop fine-pointer only) */
+    @media (hover: hover) and (pointer: fine) {
+      body.has-custom-cursor,
+      body.has-custom-cursor a,
+      body.has-custom-cursor button,
+      body.has-custom-cursor input,
+      body.has-custom-cursor textarea,
+      body.has-custom-cursor select {
+        cursor: none !important;
+      }
+      #cursor-dot {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 5px;
+        height: 5px;
+        background: #34d399;
+        border-radius: 9999px;
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate(-50%, -50%);
+        box-shadow: 0 0 10px rgba(52, 211, 153, 0.9);
+        transition: opacity 0.2s ease, background-color 0.15s ease;
+      }
+      #cursor-bracket {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 28px;
+        height: 28px;
+        pointer-events: none;
+        z-index: 9998;
+        transform: translate(-50%, -50%);
+        transition: width 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                    height 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                    opacity 0.2s ease;
+      }
+      #cursor-bracket span {
+        position: absolute;
+        width: 7px;
+        height: 7px;
+        border-color: rgba(52, 211, 153, 0.85);
+        border-style: solid;
+        transition: border-color 0.2s ease;
+      }
+      #cursor-bracket .cb-tl { top: 0; left: 0; border-width: 1.75px 0 0 1.75px; border-radius: 2px 0 0 0; }
+      #cursor-bracket .cb-tr { top: 0; right: 0; border-width: 1.75px 1.75px 0 0; border-radius: 0 2px 0 0; }
+      #cursor-bracket .cb-bl { bottom: 0; left: 0; border-width: 0 0 1.75px 1.75px; border-radius: 0 0 0 2px; }
+      #cursor-bracket .cb-br { bottom: 0; right: 0; border-width: 0 1.75px 1.75px 0; border-radius: 0 0 2px 0; }
+
+      #cursor-bracket.is-hovering {
+        width: 42px;
+        height: 42px;
+      }
+      #cursor-bracket.is-hovering span {
+        border-color: #22d3ee;
+      }
+      #cursor-bracket.is-pressed {
+        width: 20px;
+        height: 20px;
+      }
+    }
+  </style>
+</head>
+<body class="bg-grid min-h-screen antialiased selection:bg-emerald-500/30 selection:text-emerald-200 overflow-x-hidden">
+  <!-- Custom Bracket Cursor -->
+  <div id="cursor-dot" class="hidden md:block opacity-0" aria-hidden="true"></div>
+  <div id="cursor-bracket" class="hidden md:block opacity-0" aria-hidden="true">
+    <span class="cb-tl"></span>
+    <span class="cb-tr"></span>
+    <span class="cb-bl"></span>
+    <span class="cb-br"></span>
+  </div>
+
+  <!-- Ambient Top Glow -->
+  <div class="pointer-events-none fixed inset-x-0 top-0 h-96 bg-gradient-to-b from-emerald-500/10 via-indigo-500/5 to-transparent blur-3xl -z-10"></div>
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 border-b border-zinc-800/80 bg-zinc-950/80 backdrop-blur-md">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-3">
+        <a href="#top" class="font-mono text-sm font-semibold tracking-tight text-zinc-100 hover:text-emerald-400 transition-colors" id="nav-domain">yourname.dev</a>
+        <span class="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-emerald-400">
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="nav-status">Available</span>
+        </span>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm text-zinc-400">
+        <a href="#about" class="hover:text-zinc-100 transition-colors">About</a>
+        <a href="#timeline" class="hover:text-zinc-100 transition-colors">Experience</a>
+        <a href="#skills" class="hover:text-zinc-100 transition-colors">Skills</a>
+        <a href="#projects" class="hover:text-zinc-100 transition-colors">Projects</a>
+        <a href="#contact" class="hover:text-zinc-100 transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="open-editor-btn" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-300 hover:bg-emerald-500/20 transition-colors">
+          <i data-lucide="sliders-horizontal" class="h-3.5 w-3.5"></i>
+          <span>Customize</span>
+        </button>
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle menu" class="md:hidden inline-flex items-center justify-center rounded-lg border border-zinc-800 p-1.5 text-zinc-400 hover:text-zinc-100">
+          <i data-lucide="menu" class="h-4 w-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-zinc-800/80 bg-zinc-950 px-4 py-3">
+      <div class="flex flex-col gap-2 text-sm text-zinc-400">
+        <a href="#about" class="py-1.5 hover:text-zinc-100">About</a>
+        <a href="#timeline" class="py-1.5 hover:text-zinc-100">Experience</a>
+        <a href="#skills" class="py-1.5 hover:text-zinc-100">Skills</a>
+        <a href="#projects" class="py-1.5 hover:text-zinc-100">Projects</a>
+        <a href="#contact" class="py-1.5 hover:text-zinc-100">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="mx-auto max-w-5xl px-4 sm:px-6">
+    <!-- Hero Section -->
+    <section class="pt-16 pb-20 sm:pt-24 sm:pb-28">
+      <div class="inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/80 px-3.5 py-1 text-xs font-mono text-zinc-400 mb-6">
+        <span class="h-2 w-2 rounded-full bg-indigo-400"></span>
+        <span id="hero-badge">University / Organization · Specialization · Year</span>
+      </div>
+
+      <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-zinc-100 leading-tight">
+        <span id="hero-first">Your</span>
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400" id="hero-last">Name</span>
+      </h1>
+
+      <div class="mt-4 flex items-center gap-2 text-lg sm:text-2xl font-mono text-zinc-300">
+        <span class="text-zinc-500">I'm a</span>
+        <span id="typed-role" class="text-emerald-400 font-semibold">Developer</span>
+        <span class="cursor-blink inline-block w-2.5 h-6 bg-emerald-400/90 align-middle rounded-[2px] shadow-[0_0_8px_rgba(52,211,153,0.6)]" aria-hidden="true"></span>
+      </div>
+
+      <p id="hero-summary" class="mt-6 max-w-2xl text-base sm:text-lg text-zinc-400 leading-relaxed"></p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a href="#projects" class="inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-zinc-950 hover:bg-emerald-400 transition-colors">
+          <i data-lucide="folder-git-2" class="h-4 w-4"></i>
+          <span>View Projects</span>
+        </a>
+        <a href="#contact" class="inline-flex items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-900 px-4 py-2.5 text-sm font-medium text-zinc-200 hover:border-zinc-700 hover:bg-zinc-800 transition-colors">
+          <i data-lucide="mail" class="h-4 w-4"></i>
+          <span>Contact</span>
+        </a>
+        <button type="button" data-link-type="github" class="social-action-btn inline-flex items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-900/60 px-3.5 py-2.5 text-sm font-medium text-zinc-300 hover:border-zinc-700 hover:text-white transition-colors">
+          <i data-lucide="github" class="h-4 w-4"></i>
+          <span>GitHub</span>
+        </button>
+        <button type="button" data-link-type="linkedin" class="social-action-btn inline-flex items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-900/60 px-3.5 py-2.5 text-sm font-medium text-zinc-300 hover:border-zinc-700 hover:text-white transition-colors">
+          <i data-lucide="linkedin" class="h-4 w-4"></i>
+          <span>LinkedIn</span>
+        </button>
+      </div>
+
+      <div class="mt-16 flex items-center gap-2 text-xs font-mono text-zinc-500">
+        <i data-lucide="arrow-down" class="h-3.5 w-3.5 animate-bounce"></i>
+        <span>scroll</span>
+      </div>
+    </section>
+
+    <!-- About & Current Experiments -->
+    <section id="about" class="py-16 border-t border-zinc-800/70">
+      <div class="mb-10">
+        <p id="about-eyebrow" class="font-mono text-xs uppercase tracking-widest text-emerald-400">Background</p>
+        <h2 id="about-heading" class="mt-1 text-2xl sm:text-3xl font-bold text-zinc-100">About me</h2>
+      </div>
+
+      <div id="about-layout" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div id="about-main-col" class="lg:col-span-7 space-y-6">
+          <div id="about-paragraphs" class="space-y-4 text-zinc-400 leading-relaxed"></div>
+
+          <div id="about-cards-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2"></div>
+        </div>
+
+        <div id="about-exp-col" class="lg:col-span-5">
+          <div class="glass-card rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-sm font-semibold text-zinc-100 flex items-center gap-2">
+                <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+                <span id="experiments-heading">Current Experiments</span>
+              </h3>
+              <span id="experiments-badge" class="font-mono text-[11px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full">Active</span>
+            </div>
+            <div id="experiments-list" class="space-y-3"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline -->
+    <section id="timeline" class="py-16 border-t border-zinc-800/70">
+      <div class="mb-10">
+        <p id="timeline-eyebrow" class="font-mono text-xs uppercase tracking-widest text-emerald-400">Timeline</p>
+        <h2 id="timeline-heading" class="mt-1 text-2xl sm:text-3xl font-bold text-zinc-100">Experience &amp; Education</h2>
+      </div>
+      <div id="timeline-list" class="relative border-l border-zinc-800 ml-3 space-y-8 pl-8"></div>
+    </section>
+
+    <!-- Tech Stack & Skills -->
+    <section id="skills" class="py-16 border-t border-zinc-800/70">
+      <div class="mb-10">
+        <p id="skills-eyebrow" class="font-mono text-xs uppercase tracking-widest text-emerald-400">Toolkit</p>
+        <h2 id="skills-heading" class="mt-1 text-2xl sm:text-3xl font-bold text-zinc-100">Tech Stack &amp; Skills</h2>
+      </div>
+      <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="py-16 border-t border-zinc-800/70">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <p id="projects-eyebrow" class="font-mono text-xs uppercase tracking-widest text-emerald-400">Work</p>
+          <h2 id="projects-heading" class="mt-1 text-2xl sm:text-3xl font-bold text-zinc-100">Projects &amp; Builds</h2>
+        </div>
+
+        <div id="project-filters" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-16 border-t border-zinc-800/70">
+      <div class="mb-10">
+        <p class="font-mono text-xs uppercase tracking-widest text-emerald-400">Get in touch</p>
+        <h2 class="mt-1 text-2xl sm:text-3xl font-bold text-zinc-100">Contact</h2>
+        <p class="mt-2 text-zinc-400 max-w-xl">Happy to chat about engineering, interesting projects, or collaborations. Reach out through any of the channels below.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <button type="button" data-link-type="github" class="social-action-btn glass-card rounded-xl p-4 text-left transition-all hover:-translate-y-0.5">
+          <div class="flex items-center justify-between text-zinc-400 mb-2">
+            <i data-lucide="github" class="h-5 w-5 text-zinc-200"></i>
+            <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+          </div>
+          <p class="text-xs font-mono text-zinc-500">GitHub</p>
+          <p id="contact-github-label" class="text-sm font-semibold text-zinc-100 mt-0.5">@yourhandle</p>
+        </button>
+
+        <button type="button" data-link-type="linkedin" class="social-action-btn glass-card rounded-xl p-4 text-left transition-all hover:-translate-y-0.5">
+          <div class="flex items-center justify-between text-zinc-400 mb-2">
+            <i data-lucide="linkedin" class="h-5 w-5 text-sky-400"></i>
+            <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+          </div>
+          <p class="text-xs font-mono text-zinc-500">LinkedIn</p>
+          <p id="contact-linkedin-label" class="text-sm font-semibold text-zinc-100 mt-0.5">Your Name</p>
+        </button>
+
+        <button type="button" data-link-type="email" class="social-action-btn glass-card rounded-xl p-4 text-left transition-all hover:-translate-y-0.5">
+          <div class="flex items-center justify-between text-zinc-400 mb-2">
+            <i data-lucide="mail" class="h-5 w-5 text-emerald-400"></i>
+            <i data-lucide="copy" class="h-4 w-4"></i>
+          </div>
+          <p class="text-xs font-mono text-zinc-500">Email</p>
+          <p id="contact-email-label" class="text-sm font-semibold text-zinc-100 mt-0.5 truncate">you@example.com</p>
+        </button>
+
+        <button type="button" data-link-type="resume" class="social-action-btn glass-card rounded-xl p-4 text-left transition-all hover:-translate-y-0.5">
+          <div class="flex items-center justify-between text-zinc-400 mb-2">
+            <i data-lucide="file-text" class="h-5 w-5 text-indigo-400"></i>
+            <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+          </div>
+          <p class="text-xs font-mono text-zinc-500">Resume</p>
+          <p class="text-sm font-semibold text-zinc-100 mt-0.5">View / Download PDF</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-zinc-800/80 py-8 text-xs text-zinc-500 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p id="footer-copy"></p>
+      <div class="flex items-center gap-4">
+        <a href="#projects" class="hover:text-zinc-300 transition-colors">Projects</a>
+        <a href="#skills" class="hover:text-zinc-300 transition-colors">Skills</a>
+        <a href="#contact" class="hover:text-zinc-300 transition-colors">Contact</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Full Customize Drawer -->
+  <div id="editor-backdrop" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex justify-end">
+    <div class="w-full max-w-xl bg-zinc-950 border-l border-zinc-800 h-full flex flex-col shadow-2xl">
+      <div class="flex items-center justify-between border-b border-zinc-800 px-6 py-4">
+        <div>
+          <h3 class="text-base font-bold text-zinc-100">Customize Portfolio</h3>
+          <p class="text-xs text-zinc-400">Edit every section live &amp; export standalone HTML</p>
+        </div>
+        <button id="close-editor-btn" type="button" class="rounded-lg p-1.5 text-zinc-400 hover:bg-zinc-900 hover:text-zinc-100">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+
+      <!-- Editor Tabs -->
+      <div class="flex gap-1 border-b border-zinc-800 px-6 py-2 overflow-x-auto bg-zinc-950/90">
+        <button type="button" data-tab="general" class="editor-tab rounded-lg px-3 py-1.5 text-xs font-medium bg-emerald-500 text-zinc-950 whitespace-nowrap">General</button>
+        <button type="button" data-tab="about" class="editor-tab rounded-lg px-3 py-1.5 text-xs font-medium text-zinc-400 hover:text-zinc-100 whitespace-nowrap">About</button>
+        <button type="button" data-tab="timeline" class="editor-tab rounded-lg px-3 py-1.5 text-xs font-medium text-zinc-400 hover:text-zinc-100 whitespace-nowrap">Timeline</button>
+        <button type="button" data-tab="skills" class="editor-tab rounded-lg px-3 py-1.5 text-xs font-medium text-zinc-400 hover:text-zinc-100 whitespace-nowrap">Skills</button>
+        <button type="button" data-tab="projects" class="editor-tab rounded-lg px-3 py-1.5 text-xs font-medium text-zinc-400 hover:text-zinc-100 whitespace-nowrap">Projects</button>
+      </div>
+
+      <form id="editor-form" class="flex-1 overflow-y-auto px-6 py-5 space-y-4 text-sm">
+        <!-- Tab: General -->
+        <div data-tab-panel="general" class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-zinc-800 bg-zinc-900/50 p-3">
+            <label class="inline-flex items-center gap-2 text-xs font-medium text-zinc-200 cursor-pointer">
+              <input type="checkbox" id="inp-live-preview" class="accent-emerald-500 rounded" />
+              <span>Live Preview (apply as you type)</span>
+            </label>
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="export-json-btn" class="ed-mini-btn text-emerald-300 border-emerald-500/30">
+                <i data-lucide="download" class="h-3 w-3 mr-1"></i> Export JSON
+              </button>
+              <button type="button" id="import-json-btn" class="ed-mini-btn">
+                <i data-lucide="upload" class="h-3 w-3 mr-1"></i> Import JSON
+              </button>
+              <input type="file" id="import-json-file" accept=".json,application/json" class="hidden" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-mono text-zinc-400 mb-1">First Name</label>
+              <input type="text" id="inp-first" class="ed-input" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-zinc-400 mb-1">Last Name</label>
+              <input type="text" id="inp-last" class="ed-input" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-mono text-zinc-400 mb-1">Domain / Handle</label>
+              <input type="text" id="inp-domain" class="ed-input" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-zinc-400 mb-1">Availability Pill</label>
+              <input type="text" id="inp-status" class="ed-input" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-mono text-zinc-400 mb-1">Top Hero Badge</label>
+            <input type="text" id="inp-badge" class="ed-input" />
+          </div>
+          <div>
+            <label class="block text-xs font-mono text-zinc-400 mb-1">Rotating Roles (comma-separated)</label>
+            <input type="text" id="inp-roles" class="ed-input" />
+          </div>
+          <div>
+            <label class="block text-xs font-mono text-zinc-400 mb-1">Hero Summary</label>
+            <textarea id="inp-summary" rows="3" class="ed-input"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-mono text-zinc-400 mb-1">Email</label>
+            <input type="email" id="inp-email" class="ed-input" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-mono text-zinc-400 mb-1">GitHub URL</label>
+              <input type="url" id="inp-github" placeholder="https://github.com/..." class="ed-input" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-zinc-400 mb-1">LinkedIn URL</label>
+              <input type="url" id="inp-linkedin" placeholder="https://linkedin.com/in/..." class="ed-input" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-mono text-zinc-400 mb-1">Resume URL (PDF / Drive)</label>
+            <input type="url" id="inp-resume" placeholder="https://..." class="ed-input" />
+          </div>
+        </div>
+
+        <!-- Tab: About -->
+        <div data-tab-panel="about" class="hidden space-y-4">
+          <div class="rounded-xl border border-zinc-800 bg-zinc-900/40 p-3.5 space-y-2">
+            <p class="text-xs font-mono text-emerald-400">Section Headings</p>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] font-mono text-zinc-400 mb-1">Eyebrow Label</label>
+                <input type="text" id="inp-about-eyebrow" placeholder="Background" class="ed-input" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-mono text-zinc-400 mb-1">Main Title</label>
+                <input type="text" id="inp-about-heading" placeholder="About me" class="ed-input" />
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-mono text-zinc-400 mb-1">Bio Paragraphs (separate with blank line)</label>
+            <textarea id="inp-about-paras" rows="5" class="ed-input"></textarea>
+          </div>
+
+          <div class="rounded-xl border border-zinc-800 bg-zinc-900/40 p-3.5 space-y-3">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-mono text-emerald-400">Quick Highlight Cards</p>
+              <label class="inline-flex items-center gap-1.5 text-xs text-zinc-300 cursor-pointer">
+                <input type="checkbox" id="inp-show-cards" class="accent-emerald-500" />
+                <span>Show Highlight Cards</span>
+              </label>
+            </div>
+            <div id="ed-about-cards-list" class="space-y-3"></div>
+          </div>
+
+          <div class="rounded-xl border border-zinc-800 bg-zinc-900/40 p-3.5 space-y-3">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-mono text-emerald-400">Current Experiments Panel</p>
+              <label class="inline-flex items-center gap-1.5 text-xs text-zinc-300 cursor-pointer">
+                <input type="checkbox" id="inp-show-experiments" class="accent-emerald-500" />
+                <span>Show Experiments Panel</span>
+              </label>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] font-mono text-zinc-400 mb-1">Box Heading</label>
+                <input type="text" id="inp-exp-heading" placeholder="Current Experiments" class="ed-input" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-mono text-zinc-400 mb-1">Badge Text</label>
+                <input type="text" id="inp-exp-badge" placeholder="Active" class="ed-input" />
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-[11px] font-mono text-zinc-400">Experiment Items</span>
+              <button type="button" id="add-exp-btn" class="text-xs font-medium text-emerald-400 hover:text-emerald-300">+ Add Item</button>
+            </div>
+            <div id="ed-experiments-list" class="space-y-2.5"></div>
+          </div>
+        </div>
+
+        <!-- Tab: Timeline -->
+        <div data-tab-panel="timeline" class="hidden space-y-3">
+          <div class="rounded-xl border border-zinc-800 bg-zinc-900/40 p-3.5 space-y-2">
+            <p class="text-xs font-mono text-emerald-400">Section Headings</p>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] font-mono text-zinc-400 mb-1">Eyebrow Label</label>
+                <input type="text" id="inp-timeline-eyebrow" placeholder="Timeline" class="ed-input" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-mono text-zinc-400 mb-1">Main Title</label>
+                <input type="text" id="inp-timeline-heading" placeholder="Experience & Education" class="ed-input" />
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-mono text-emerald-400">Experience &amp; Education Entries</p>
+            <button type="button" id="add-timeline-btn" class="text-xs font-medium text-emerald-400 hover:text-emerald-300">+ Add Entry</button>
+          </div>
+          <div id="ed-timeline-list" class="space-y-3"></div>
+        </div>
+
+        <!-- Tab: Skills -->
+        <div data-tab-panel="skills" class="hidden space-y-3">
+          <div class="rounded-xl border border-zinc-800 bg-zinc-900/40 p-3.5 space-y-3">
+            <p class="text-xs font-mono text-emerald-400">Section Settings</p>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] font-mono text-zinc-400 mb-1">Eyebrow Label</label>
+                <input type="text" id="inp-skills-eyebrow" placeholder="Toolkit" class="ed-input" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-mono text-zinc-400 mb-1">Main Title</label>
+                <input type="text" id="inp-skills-heading" placeholder="Tech Stack & Skills" class="ed-input" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-mono text-zinc-400 mb-1">Grid Layout</label>
+              <select id="inp-skills-cols" class="ed-input">
+                <option value="3">3 Columns (Default)</option>
+                <option value="2">2 Columns</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-mono text-emerald-400">Skill Categories</p>
+            <button type="button" id="add-skill-btn" class="text-xs font-medium text-emerald-400 hover:text-emerald-300">+ Add Group</button>
+          </div>
+          <div id="ed-skills-list" class="space-y-3"></div>
+        </div>
+
+        <!-- Tab: Projects -->
+        <div data-tab-panel="projects" class="hidden space-y-3">
+          <div class="rounded-xl border border-zinc-800 bg-zinc-900/40 p-3.5 space-y-3">
+            <p class="text-xs font-mono text-emerald-400">Section Settings</p>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] font-mono text-zinc-400 mb-1">Eyebrow Label</label>
+                <input type="text" id="inp-projects-eyebrow" placeholder="Work" class="ed-input" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-mono text-zinc-400 mb-1">Main Title</label>
+                <input type="text" id="inp-projects-heading" placeholder="Projects & Builds" class="ed-input" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-mono text-zinc-400 mb-1">Custom Filter Categories (comma-separated)</label>
+              <input type="text" id="inp-project-filters" placeholder="featured, web, systems" class="ed-input" />
+            </div>
+          </div>
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-mono text-emerald-400">Projects &amp; Builds</p>
+            <button type="button" id="add-project-btn" class="text-xs font-medium text-emerald-400 hover:text-emerald-300">+ Add Project</button>
+          </div>
+          <div id="ed-projects-list" class="space-y-3"></div>
+        </div>
+      </form>
+
+      <!-- Drawer Footer -->
+      <div class="border-t border-zinc-800 px-6 py-4 bg-zinc-950 flex flex-col gap-2">
+        <button type="submit" form="editor-form" class="w-full rounded-lg bg-emerald-500 py-2.5 text-sm font-semibold text-zinc-950 hover:bg-emerald-400 transition-colors">
+          Apply All Changes
+        </button>
+        <div class="flex gap-2">
+          <button type="button" id="download-html-btn" class="flex-1 inline-flex items-center justify-center gap-2 rounded-lg border border-zinc-700 bg-zinc-900 py-2 text-xs font-medium text-zinc-200 hover:bg-zinc-800 transition-colors">
+            <i data-lucide="download" class="h-3.5 w-3.5"></i>
+            <span>Download HTML</span>
+          </button>
+          <button type="button" id="reset-defaults-btn" class="rounded-lg border border-zinc-800 px-3 py-2 text-xs font-medium text-zinc-400 hover:text-red-400 hover:border-red-500/30 transition-colors">
+            Reset
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 rounded-xl border border-emerald-500/30 bg-zinc-900/95 px-4 py-2.5 text-sm text-zinc-100 shadow-lg backdrop-blur-md">
+    <i data-lucide="check-circle-2" class="h-4 w-4 text-emerald-400"></i>
+    <span id="toast-msg">Updated!</span>
+  </div>
+
+  <script>
+    const ABOUT_ICONS = ['graduation-cap', 'briefcase', 'sparkles', 'award', 'map-pin', 'code-2', 'user'];
+    const SKILL_ICONS = ['cpu', 'code-2', 'wrench', 'database', 'layers', 'terminal', 'palette', 'cloud', 'globe', 'shield'];
+    const ACCENTS = {
+      emerald: { label: 'Emerald', badge: 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400', dot: 'border-emerald-400' },
+      indigo: { label: 'Indigo', badge: 'bg-indigo-500/10 border-indigo-500/20 text-indigo-400', dot: 'border-indigo-400' },
+      cyan: { label: 'Cyan', badge: 'bg-cyan-500/10 border-cyan-500/20 text-cyan-400', dot: 'border-cyan-400' },
+      amber: { label: 'Amber', badge: 'bg-amber-500/10 border-amber-500/20 text-amber-400', dot: 'border-amber-400' },
+      rose: { label: 'Rose', badge: 'bg-rose-500/10 border-rose-500/20 text-rose-400', dot: 'border-rose-400' }
+    };
+    const GRADIENTS = [
+      { label: 'Emerald / Teal', value: 'from-emerald-500/20 via-teal-500/10 to-zinc-900' },
+      { label: 'Indigo / Purple', value: 'from-indigo-500/20 via-purple-500/10 to-zinc-900' },
+      { label: 'Cyan / Blue', value: 'from-cyan-500/20 via-blue-500/10 to-zinc-900' },
+      { label: 'Amber / Rose', value: 'from-amber-500/20 via-rose-500/10 to-zinc-900' },
+      { label: 'Slate / Zinc', value: 'from-slate-500/20 via-zinc-700/10 to-zinc-900' },
+      { label: 'Violet / Fuchsia', value: 'from-violet-500/20 via-fuchsia-500/10 to-zinc-900' }
+    ];
+
+    const DEFAULT_STATE = {
+      firstName: 'Your',
+      lastName: 'Name',
+      domain: 'yourname.dev',
+      status: 'Available',
+      badge: 'University / Organization · Specialization · Year',
+      roles: ['Full-Stack Developer', 'UI Experimenter', 'Problem Solver', 'Builder'],
+      summary: 'Builder and developer focused on turning ideas into working products. I create interactive web applications, software tools, and experimental projects with clean design and solid engineering.',
+      email: 'you@example.com',
+      githubUrl: '',
+      linkedinUrl: '',
+      resumeUrl: '',
+      livePreview: false,
+
+      // About Section
+      aboutEyebrow: 'Background',
+      aboutHeading: 'About me',
+      aboutParagraphs: [
+        "I'm a builder and problem-solver who learns best when actually shipping something — not just reading about it.",
+        'Currently focused on software development, interactive interfaces, and practical engineering workflows. Replace this section with your own story, degree, or specialization using the Customize panel.'
+      ],
+      showAboutCards: true,
+      aboutCards: [
+        { label: 'Current Study', icon: 'graduation-cap', title: 'Degree / Program', sub: 'Institution · Years', highlight: false },
+        { label: 'Experience', icon: 'briefcase', title: 'Role / Internship', sub: 'Organization · Focus', highlight: false },
+        { label: 'Status', icon: 'sparkles', title: 'Open to opportunities', sub: 'Internships · Collabs', highlight: true }
+      ],
+      showExperiments: true,
+      experimentsHeading: 'Current Experiments',
+      experimentsBadge: 'Active',
+      experiments: [
+        { title: 'Interactive UI Systems', desc: 'Designing responsive, keyboard-friendly interfaces and micro-interactions.' },
+        { title: 'Rapid Prototyping', desc: 'Exploring how fast you can go from an idea to a deployed working demo.' },
+        { title: 'Core Systems & Logic', desc: 'Experimenting with state machines, clean architecture, and performance.' },
+        { title: 'Open-Source Tools', desc: 'Small utilities and developer workflows — learning through making.' }
+      ],
+
+      // Timeline Section
+      timelineEyebrow: 'Timeline',
+      timelineHeading: 'Experience & Education',
+      timeline: [
+        {
+          tag: 'Experience',
+          accent: 'emerald',
+          period: 'Year – Present',
+          role: 'Software / Project Intern',
+          org: 'Company or Research Lab',
+          location: '',
+          linkUrl: '',
+          linkLabel: '',
+          desc: 'Worked in a collaborative engineering environment. Gained hands-on exposure to structured workflows, debugging, and shipping production features.',
+          bullets: []
+        },
+        {
+          tag: 'Education',
+          accent: 'indigo',
+          period: '2024 – 2028',
+          role: 'B.Tech — Computer Science & Engineering',
+          org: 'Your University Name',
+          location: '',
+          linkUrl: '',
+          linkLabel: '',
+          desc: 'Focused on software engineering, algorithms, and building practical projects that bridge design and systems.',
+          bullets: []
+        }
+      ],
+
+      // Skills Section
+      skillsEyebrow: 'Toolkit',
+      skillsHeading: 'Tech Stack & Skills',
+      skillsCols: '3',
+      skills: [
+        { category: 'Core Domain', icon: 'cpu', subtitle: '', items: ['Web Architecture', 'UI / UX Design', 'API Integration', 'State Management', 'Performance'] },
+        { category: 'Languages', icon: 'code-2', subtitle: '', items: ['JavaScript', 'TypeScript', 'Python', 'C++', 'SQL', 'HTML', 'CSS'] },
+        { category: 'Tools & Platforms', icon: 'wrench', subtitle: '', items: ['Git & GitHub', 'Vercel', 'VS Code', 'Tailwind CSS', 'Node.js', 'Figma'] }
+      ],
+
+      // Projects Section
+      projectsEyebrow: 'Work',
+      projectsHeading: 'Projects & Builds',
+      projectFilters: ['featured', 'web', 'systems'],
+      projects: [
+        {
+          id: 'proj-1',
+          tags: ['web', 'featured'],
+          badge: '★ Featured · Hackathon',
+          previewStatus: 'Preview',
+          title: 'Featured Project One',
+          desc: 'A standout application combining clean UI with engaging user mechanics. Built to solve a real problem while keeping the experience fast and intuitive.',
+          stack: ['HTML', 'Tailwind', 'JavaScript', 'UI Design'],
+          gradient: 'from-emerald-500/20 via-teal-500/10 to-zinc-900',
+          thumbnailUrl: '',
+          liveUrl: '',
+          liveLabel: 'View Live',
+          showLive: true,
+          repoUrl: '',
+          repoLabel: 'Source',
+          showRepo: true
+        },
+        {
+          id: 'proj-2',
+          tags: ['systems'],
+          badge: 'Systems / Interactive',
+          previewStatus: 'Preview',
+          title: 'Interactive Project Two',
+          desc: 'An experimental build focused on core mechanics, responsive controls, and smooth state transitions across desktop and mobile.',
+          stack: ['TypeScript', 'Canvas / 3D', 'Architecture'],
+          gradient: 'from-indigo-500/20 via-purple-500/10 to-zinc-900',
+          thumbnailUrl: '',
+          liveUrl: '',
+          liveLabel: 'View Live',
+          showLive: true,
+          repoUrl: '',
+          repoLabel: 'Source',
+          showRepo: true
+        }
+      ]
+    };
+
+    let state = loadState();
+    let draft = null;
+    let activeFilter = 'all';
+    let roleIdx = 0;
+    let charIdx = 0;
+    let isDeleting = false;
+    let typingTimer = null;
+
+    function normalizeState(raw) {
+      const base = structuredClone(DEFAULT_STATE);
+      if (!raw || typeof raw !== 'object') return base;
+      const merged = { ...base, ...raw };
+
+      // Migrate legacy v2 cards object -> aboutCards array
+      if (!Array.isArray(raw.aboutCards) && raw.cards) {
+        merged.aboutCards = [
+          { label: 'Current Study', icon: 'graduation-cap', title: raw.cards.studyTitle || 'Degree / Program', sub: raw.cards.studySub || 'Institution · Years', highlight: false },
+          { label: 'Experience', icon: 'briefcase', title: raw.cards.expTitle || 'Role / Internship', sub: raw.cards.expSub || 'Organization · Focus', highlight: false },
+          { label: 'Status', icon: 'sparkles', title: raw.cards.statusTitle || 'Open to opportunities', sub: raw.cards.statusSub || 'Internships · Collabs', highlight: true }
+        ];
+      }
+      if (!Array.isArray(merged.aboutCards) || merged.aboutCards.length !== 3) {
+        merged.aboutCards = structuredClone(base.aboutCards);
+      }
+      if (!Array.isArray(merged.projectFilters) || !merged.projectFilters.length) {
+        merged.projectFilters = structuredClone(base.projectFilters);
+      }
+      merged.timeline = (Array.isArray(merged.timeline) ? merged.timeline : base.timeline).map(t => ({
+        tag: t.tag || 'Experience',
+        accent: ACCENTS[t.accent] ? t.accent : 'emerald',
+        period: t.period || '',
+        role: t.role || '',
+        org: t.org || '',
+        location: t.location || '',
+        linkUrl: t.linkUrl || '',
+        linkLabel: t.linkLabel || '',
+        desc: t.desc || '',
+        bullets: Array.isArray(t.bullets) ? t.bullets : []
+      }));
+      merged.skills = (Array.isArray(merged.skills) ? merged.skills : base.skills).map(s => ({
+        category: s.category || 'Group',
+        icon: s.icon || 'code-2',
+        subtitle: s.subtitle || '',
+        items: Array.isArray(s.items) ? s.items : []
+      }));
+      merged.projects = (Array.isArray(merged.projects) ? merged.projects : base.projects).map(p => ({
+        id: p.id || ('proj-' + Math.random().toString(36).slice(2, 8)),
+        tags: Array.isArray(p.tags) ? p.tags : [],
+        badge: p.badge || 'Build',
+        previewStatus: p.previewStatus ?? 'Preview',
+        title: p.title || 'Project',
+        desc: p.desc || '',
+        stack: Array.isArray(p.stack) ? p.stack : [],
+        gradient: p.gradient || GRADIENTS[0].value,
+        thumbnailUrl: p.thumbnailUrl || '',
+        liveUrl: p.liveUrl || '',
+        liveLabel: p.liveLabel || 'View Live',
+        showLive: p.showLive !== false,
+        repoUrl: p.repoUrl || '',
+        repoLabel: p.repoLabel || 'Source',
+        showRepo: p.showRepo !== false
+      }));
+      return merged;
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem('portfolio_template_v3') || localStorage.getItem('portfolio_template_v2');
+        if (saved) return normalizeState(JSON.parse(saved));
+      } catch (e) {}
+      return structuredClone(DEFAULT_STATE);
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem('portfolio_template_v3', JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function safeUrl(url) {
+      const val = String(url ?? '').trim();
+      if (!val) return '';
+      if (/^(https?:\/\/|mailto:|#|\/)/i.test(val)) return val;
+      return '';
+    }
+
+    function renderFilterBar() {
+      const filters = ['all', ...(state.projectFilters || []).filter(f => f && f.toLowerCase() !== 'all')];
+      if (!filters.includes(activeFilter)) activeFilter = 'all';
+
+      const container = document.getElementById('project-filters');
+      container.innerHTML = filters.map(f => {
+        const isActive = f === activeFilter;
+        const label = f === 'all' ? 'All' : (f.charAt(0).toUpperCase() + f.slice(1));
+        return `<button type="button" data-filter="${escapeHtml(f)}" class="filter-btn rounded-lg px-3 py-1.5 text-xs font-medium ${
+          isActive
+            ? 'bg-emerald-500 text-zinc-950'
+            : 'bg-zinc-900 text-zinc-400 border border-zinc-800 hover:text-zinc-100'
+        } transition-colors">${escapeHtml(label)}</button>`;
+      }).join('');
+
+      container.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.dataset.filter;
+          renderFilterBar();
+          renderProjects();
+        });
+      });
+    }
+
+    function renderAll() {
+      // Hero / Nav / Contact / Footer
+      document.getElementById('nav-domain').textContent = state.domain;
+      document.getElementById('nav-status').textContent = state.status;
+      document.getElementById('hero-badge').textContent = state.badge;
+      document.getElementById('hero-first').textContent = state.firstName;
+      document.getElementById('hero-last').textContent = state.lastName;
+      document.getElementById('hero-summary').textContent = state.summary;
+      document.getElementById('contact-email-label').textContent = state.email;
+      document.getElementById('contact-linkedin-label').textContent = `${state.firstName} ${state.lastName}`.trim();
+      const ghHandle = state.githubUrl ? '@' + state.githubUrl.replace(/\/+$/, '').split('/').pop() : '@yourhandle';
+      document.getElementById('contact-github-label').textContent = ghHandle;
+      document.getElementById('footer-copy').textContent = `© 2026 ${state.firstName} ${state.lastName} • Built with HTML, CSS & JavaScript`;
+
+      // About Section
+      document.getElementById('about-eyebrow').textContent = state.aboutEyebrow;
+      document.getElementById('about-heading').textContent = state.aboutHeading;
+      document.getElementById('about-paragraphs').innerHTML = (state.aboutParagraphs || [])
+        .map(p => `<p>${escapeHtml(p)}</p>`).join('');
+
+      const cardsGrid = document.getElementById('about-cards-grid');
+      cardsGrid.classList.toggle('hidden', !state.showAboutCards);
+      const cardIconColors = ['text-emerald-400', 'text-indigo-400', 'text-cyan-400'];
+      cardsGrid.innerHTML = (state.aboutCards || []).map((c, idx) => `
+        <div class="glass-card rounded-xl p-4">
+          <div class="flex items-center gap-2 text-xs font-mono text-zinc-400 mb-1.5">
+            <i data-lucide="${escapeHtml(c.icon || 'sparkles')}" class="h-3.5 w-3.5 ${cardIconColors[idx % cardIconColors.length]}"></i>
+            <span>${escapeHtml(c.label)}</span>
+          </div>
+          <p class="text-sm font-semibold ${c.highlight || idx === 2 ? 'text-emerald-400' : 'text-zinc-100'}">${escapeHtml(c.title)}</p>
+          <p class="text-xs text-zinc-400 mt-0.5">${escapeHtml(c.sub)}</p>
+        </div>
+      `).join('');
+
+      const expCol = document.getElementById('about-exp-col');
+      const mainCol = document.getElementById('about-main-col');
+      expCol.classList.toggle('hidden', !state.showExperiments);
+      mainCol.className = state.showExperiments ? 'lg:col-span-7 space-y-6' : 'lg:col-span-12 space-y-6';
+      document.getElementById('experiments-heading').textContent = state.experimentsHeading;
+      document.getElementById('experiments-badge').textContent = state.experimentsBadge;
+      document.getElementById('experiments-list').innerHTML = (state.experiments || []).map(item => `
+        <div class="rounded-xl border border-zinc-800/80 bg-zinc-900/50 p-3.5 hover:border-zinc-700 transition-colors">
+          <p class="text-sm font-medium text-zinc-100">${escapeHtml(item.title)}</p>
+          <p class="text-xs text-zinc-400 mt-1 leading-relaxed">${escapeHtml(item.desc)}</p>
+        </div>
+      `).join('');
+
+      // Timeline Section
+      document.getElementById('timeline-eyebrow').textContent = state.timelineEyebrow;
+      document.getElementById('timeline-heading').textContent = state.timelineHeading;
+      document.getElementById('timeline-list').innerHTML = (state.timeline || []).map(item => {
+        const accent = ACCENTS[item.accent] || ACCENTS.emerald;
+        const cleanLink = safeUrl(item.linkUrl);
+        return `
+        <div class="relative">
+          <span class="absolute -left-[39px] top-1.5 h-3 w-3 rounded-full border-2 ${accent.dot} bg-zinc-950"></span>
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="rounded-md border px-2 py-0.5 font-mono text-[11px] ${accent.badge}">${escapeHtml(item.tag)}</span>
+            <span class="font-mono text-xs text-zinc-500">${escapeHtml(item.period)}</span>
+            ${item.location ? `<span class="inline-flex items-center gap-1 font-mono text-xs text-zinc-500"><i data-lucide="map-pin" class="h-3 w-3"></i>${escapeHtml(item.location)}</span>` : ''}
+          </div>
+          <h3 class="text-lg font-semibold text-zinc-100">${escapeHtml(item.role)}</h3>
+          <p class="text-sm font-medium text-zinc-400">${escapeHtml(item.org)}</p>
+          ${item.desc ? `<p class="mt-2 text-sm text-zinc-400 leading-relaxed max-w-2xl">${escapeHtml(item.desc)}</p>` : ''}
+          ${(item.bullets && item.bullets.length) ? `
+            <ul class="mt-2.5 space-y-1 text-sm text-zinc-400 list-disc list-inside max-w-2xl">
+              ${item.bullets.map(b => `<li>${escapeHtml(b)}</li>`).join('')}
+            </ul>
+          ` : ''}
+          ${cleanLink ? `
+            <a href="${escapeHtml(cleanLink)}" target="_blank" rel="noopener noreferrer" class="mt-2.5 inline-flex items-center gap-1 text-xs font-medium text-emerald-400 hover:text-emerald-300 transition-colors">
+              <span>${escapeHtml(item.linkLabel || 'View Credential')}</span>
+              <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
+            </a>
+          ` : ''}
+        </div>
+      `;
+      }).join('');
+
+      // Skills Section
+      document.getElementById('skills-eyebrow').textContent = state.skillsEyebrow;
+      document.getElementById('skills-heading').textContent = state.skillsHeading;
+      const skillsGrid = document.getElementById('skills-grid');
+      skillsGrid.className = `grid grid-cols-1 ${state.skillsCols === '2' ? 'md:grid-cols-2' : 'md:grid-cols-3'} gap-5`;
+      skillsGrid.innerHTML = (state.skills || []).map(group => `
+        <div class="glass-card rounded-2xl p-5">
+          <div class="flex items-start justify-between gap-2 mb-4">
+            <div class="flex items-center gap-2 text-zinc-100 font-semibold">
+              <i data-lucide="${escapeHtml(group.icon || 'code-2')}" class="h-4 w-4 text-emerald-400 shrink-0"></i>
+              <div>
+                <h3>${escapeHtml(group.category)}</h3>
+                ${group.subtitle ? `<p class="text-[11px] font-mono font-normal text-zinc-400 mt-0.5">${escapeHtml(group.subtitle)}</p>` : ''}
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            ${(group.items || []).map(skill => `
+              <span class="rounded-lg border border-zinc-800 bg-zinc-900/80 px-2.5 py-1 text-xs font-mono text-zinc-300">${escapeHtml(skill)}</span>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      // Projects Section
+      document.getElementById('projects-eyebrow').textContent = state.projectsEyebrow;
+      document.getElementById('projects-heading').textContent = state.projectsHeading;
+      renderFilterBar();
+      renderProjects();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderProjects() {
+      const grid = document.getElementById('projects-grid');
+      const filtered = activeFilter === 'all'
+        ? state.projects
+        : state.projects.filter(p => (p.tags || []).map(t => t.toLowerCase()).includes(activeFilter.toLowerCase()));
+
+      if (!filtered.length) {
+        grid.innerHTML = `<p class="col-span-full text-sm text-zinc-500 py-8 text-center">No projects match this filter.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const thumb = safeUrl(p.thumbnailUrl);
+        const headerStyle = thumb
+          ? `style="background-image: linear-gradient(to bottom, rgba(9,9,11,0.55), rgba(9,9,11,0.82)), url('${escapeHtml(thumb)}'); background-size: cover; background-position: center;"`
+          : '';
+        return `
+        <article class="glass-card rounded-2xl overflow-hidden flex flex-col transition-all hover:-translate-y-1">
+          <div ${headerStyle} class="h-40 ${thumb ? '' : `bg-gradient-to-br ${p.gradient}`} border-b border-zinc-800/80 p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-full border border-zinc-700/80 bg-zinc-950/75 px-2.5 py-0.5 text-[11px] font-mono text-emerald-300 backdrop-blur-sm">${escapeHtml(p.badge)}</span>
+              ${p.previewStatus ? `<span class="font-mono text-[11px] text-zinc-300/90 drop-shadow">${escapeHtml(p.previewStatus)}</span>` : ''}
+            </div>
+            <div class="font-mono text-xs text-zinc-200/90 flex items-center gap-2 drop-shadow">
+              <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+              <span>${escapeHtml(p.title)}</span>
+            </div>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-bold text-zinc-100">${escapeHtml(p.title)}</h3>
+              <p class="mt-2 text-sm text-zinc-400 leading-relaxed">${escapeHtml(p.desc)}</p>
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                ${(p.stack || []).map(t => `<span class="rounded-md bg-zinc-900 border border-zinc-800 px-2 py-0.5 font-mono text-[11px] text-zinc-300">${escapeHtml(t)}</span>`).join('')}
+              </div>
+            </div>
+            ${(p.showLive !== false || p.showRepo !== false) ? `
+            <div class="mt-5 pt-4 border-t border-zinc-800/80 flex items-center gap-4 text-xs font-medium">
+              ${p.showLive !== false ? `
+              <button type="button" onclick="handleProjectLink('${escapeHtml(p.id)}', 'live')" class="inline-flex items-center gap-1 text-emerald-400 hover:text-emerald-300">
+                <span>${escapeHtml(p.liveLabel || 'View Live')}</span>
+                <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
+              </button>` : ''}
+              ${p.showRepo !== false ? `
+              <button type="button" onclick="handleProjectLink('${escapeHtml(p.id)}', 'repo')" class="inline-flex items-center gap-1 text-zinc-400 hover:text-zinc-200">
+                <i data-lucide="github" class="h-3.5 w-3.5"></i>
+                <span>${escapeHtml(p.repoLabel || 'Source')}</span>
+              </button>` : ''}
+            </div>` : ''}
+          </div>
+        </article>
+      `;
+      }).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    window.handleProjectLink = function(id, kind) {
+      const proj = state.projects.find(p => p.id === id);
+      const url = proj ? safeUrl(kind === 'live' ? proj.liveUrl : proj.repoUrl) : '';
+      if (url) {
+        window.open(url, '_blank', 'noopener,noreferrer');
+      } else {
+        openEditor('projects');
+        showToast(`Add your ${kind === 'live' ? 'Live URL' : 'GitHub URL'} for "${proj ? proj.title : 'project'}"`);
+      }
+    };
+
+    function startTyping() {
+      clearTimeout(typingTimer);
+      const el = document.getElementById('typed-role');
+      const roles = state.roles.length ? state.roles : ['Developer'];
+      const current = roles[roleIdx % roles.length];
+
+      if (!isDeleting) {
+        charIdx++;
+        el.textContent = current.slice(0, charIdx);
+        if (charIdx === current.length) {
+          isDeleting = true;
+          typingTimer = setTimeout(startTyping, 1600);
+          return;
+        }
+        typingTimer = setTimeout(startTyping, 65);
+      } else {
+        charIdx--;
+        el.textContent = current.slice(0, charIdx);
+        if (charIdx === 0) {
+          isDeleting = false;
+          roleIdx = (roleIdx + 1) % roles.length;
+          typingTimer = setTimeout(startTyping, 300);
+          return;
+        }
+        typingTimer = setTimeout(startTyping, 35);
+      }
+    }
+
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+    document.querySelectorAll('#mobile-menu a').forEach(link => {
+      link.addEventListener('click', () => document.getElementById('mobile-menu').classList.add('hidden'));
+    });
+
+    document.querySelectorAll('.social-action-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const type = btn.dataset.linkType;
+        if (type === 'email') {
+          const ta = document.createElement('textarea');
+          ta.value = state.email;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          showToast(`Copied ${state.email}`);
+          return;
+        }
+        const map = { github: state.githubUrl, linkedin: state.linkedinUrl, resume: state.resumeUrl };
+        const clean = safeUrl(map[type]);
+        if (clean) {
+          window.open(clean, '_blank', 'noopener,noreferrer');
+        } else {
+          openEditor('general');
+          showToast(`Set your ${type} URL in General settings`);
+        }
+      });
+    });
+
+    function switchEditorTab(tabName) {
+      document.querySelectorAll('.editor-tab').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = active
+          ? 'editor-tab rounded-lg px-3 py-1.5 text-xs font-medium bg-emerald-500 text-zinc-950 whitespace-nowrap'
+          : 'editor-tab rounded-lg px-3 py-1.5 text-xs font-medium text-zinc-400 hover:text-zinc-100 whitespace-nowrap';
+      });
+      document.querySelectorAll('[data-tab-panel]').forEach(panel => {
+        panel.classList.toggle('hidden', panel.dataset.tabPanel !== tabName);
+      });
+    }
+
+    document.querySelectorAll('.editor-tab').forEach(btn => {
+      btn.addEventListener('click', () => switchEditorTab(btn.dataset.tab));
+    });
+
+    function renderEditorLists() {
+      // About Highlight Cards
+      document.getElementById('ed-about-cards-list').innerHTML = draft.aboutCards.map((c, i) => `
+        <div class="rounded-lg border border-zinc-800/80 bg-zinc-950/60 p-2.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-mono text-zinc-400">Card #${i + 1}</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <input type="text" value="${escapeHtml(c.label)}" data-card-label="${i}" placeholder="Card label" class="ed-input" />
+            <select data-card-icon="${i}" class="ed-input">
+              ${ABOUT_ICONS.map(ic => `<option value="${ic}" ${c.icon === ic ? 'selected' : ''}>${ic}</option>`).join('')}
+            </select>
+            <input type="text" value="${escapeHtml(c.title)}" data-card-title="${i}" placeholder="Title" class="ed-input" />
+            <input type="text" value="${escapeHtml(c.sub)}" data-card-sub="${i}" placeholder="Subtitle" class="ed-input" />
+          </div>
+        </div>
+      `).join('');
+
+      // Experiments
+      document.getElementById('ed-experiments-list').innerHTML = draft.experiments.map((item, i, arr) => `
+        <div class="rounded-xl border border-zinc-800 bg-zinc-950/60 p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-mono text-zinc-400">Item #${i + 1}</span>
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="moveItem('experiments', ${i}, -1)" ${i === 0 ? 'disabled' : ''} class="ed-mini-btn" title="Move up">↑</button>
+              <button type="button" onclick="moveItem('experiments', ${i}, 1)" ${i === arr.length - 1 ? 'disabled' : ''} class="ed-mini-btn" title="Move down">↓</button>
+              <button type="button" onclick="removeItem('experiments', ${i})" class="ed-mini-btn hover:!text-red-400" title="Delete">✕</button>
+            </div>
+          </div>
+          <input type="text" value="${escapeHtml(item.title)}" data-exp-title="${i}" placeholder="Title" class="ed-input" />
+          <textarea rows="2" data-exp-desc="${i}" placeholder="Description" class="ed-input">${escapeHtml(item.desc)}</textarea>
+        </div>
+      `).join('');
+
+      // Timeline
+      document.getElementById('ed-timeline-list').innerHTML = draft.timeline.map((item, i, arr) => `
+        <div class="rounded-xl border border-zinc-800 bg-zinc-900/40 p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-mono text-zinc-400">Entry #${i + 1}</span>
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="moveItem('timeline', ${i}, -1)" ${i === 0 ? 'disabled' : ''} class="ed-mini-btn" title="Move up">↑</button>
+              <button type="button" onclick="moveItem('timeline', ${i}, 1)" ${i === arr.length - 1 ? 'disabled' : ''} class="ed-mini-btn" title="Move down">↓</button>
+              <button type="button" onclick="removeItem('timeline', ${i})" class="ed-mini-btn hover:!text-red-400">Remove</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <input type="text" value="${escapeHtml(item.tag)}" data-tl-tag="${i}" placeholder="Tag (e.g. Education)" class="ed-input" />
+            <select data-tl-accent="${i}" class="ed-input">
+              ${Object.entries(ACCENTS).map(([k, v]) => `<option value="${k}" ${item.accent === k ? 'selected' : ''}>${v.label}</option>`).join('')}
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <input type="text" value="${escapeHtml(item.period)}" data-tl-period="${i}" placeholder="Period (2024 – 2028)" class="ed-input" />
+            <input type="text" value="${escapeHtml(item.location)}" data-tl-location="${i}" placeholder="Location (optional)" class="ed-input" />
+          </div>
+          <input type="text" value="${escapeHtml(item.role)}" data-tl-role="${i}" placeholder="Role / Degree" class="ed-input" />
+          <input type="text" value="${escapeHtml(item.org)}" data-tl-org="${i}" placeholder="Organization / University" class="ed-input" />
+          <div class="grid grid-cols-2 gap-2">
+            <input type="url" value="${escapeHtml(item.linkUrl)}" data-tl-link-url="${i}" placeholder="Credential URL (optional)" class="ed-input" />
+            <input type="text" value="${escapeHtml(item.linkLabel)}" data-tl-link-label="${i}" placeholder="Link Label (optional)" class="ed-input" />
+          </div>
+          <textarea rows="2" data-tl-desc="${i}" placeholder="Description" class="ed-input">${escapeHtml(item.desc)}</textarea>
+          <textarea rows="2" data-tl-bullets="${i}" placeholder="Key Highlights / Bullet Points (one per line)" class="ed-input">${escapeHtml((item.bullets || []).join('\n'))}</textarea>
+        </div>
+      `).join('');
+
+      // Skills
+      document.getElementById('ed-skills-list').innerHTML = draft.skills.map((item, i, arr) => `
+        <div class="rounded-xl border border-zinc-800 bg-zinc-900/40 p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-mono text-zinc-400">Group #${i + 1}</span>
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="moveItem('skills', ${i}, -1)" ${i === 0 ? 'disabled' : ''} class="ed-mini-btn" title="Move up">↑</button>
+              <button type="button" onclick="moveItem('skills', ${i}, 1)" ${i === arr.length - 1 ? 'disabled' : ''} class="ed-mini-btn" title="Move down">↓</button>
+              <button type="button" onclick="removeItem('skills', ${i})" class="ed-mini-btn hover:!text-red-400">Remove</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <input type="text" value="${escapeHtml(item.category)}" data-sk-cat="${i}" placeholder="Category" class="ed-input" />
+            <select data-sk-icon="${i}" class="ed-input">
+              ${SKILL_ICONS.map(ic => `<option value="${ic}" ${item.icon === ic ? 'selected' : ''}>${ic}</option>`).join('')}
+            </select>
+          </div>
+          <input type="text" value="${escapeHtml(item.subtitle || '')}" data-sk-sub="${i}" placeholder="Subtitle / Proficiency (optional)" class="ed-input" />
+          <input type="text" value="${escapeHtml((item.items || []).join(', '))}" data-sk-items="${i}" placeholder="Comma-separated skills" class="ed-input" />
+        </div>
+      `).join('');
+
+      // Projects
+      document.getElementById('ed-projects-list').innerHTML = draft.projects.map((p, i, arr) => `
+        <div class="rounded-xl border border-zinc-800 bg-zinc-900/40 p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-mono text-zinc-400">Project #${i + 1}</span>
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="moveItem('projects', ${i}, -1)" ${i === 0 ? 'disabled' : ''} class="ed-mini-btn" title="Move up">↑</button>
+              <button type="button" onclick="moveItem('projects', ${i}, 1)" ${i === arr.length - 1 ? 'disabled' : ''} class="ed-mini-btn" title="Move down">↓</button>
+              <button type="button" onclick="duplicateProject(${i})" class="ed-mini-btn text-cyan-300" title="Duplicate">Duplicate</button>
+              <button type="button" onclick="removeItem('projects', ${i})" class="ed-mini-btn hover:!text-red-400">Remove</button>
+            </div>
+          </div>
+          <input type="text" value="${escapeHtml(p.title)}" data-pr-title="${i}" placeholder="Project title" class="ed-input" />
+          <div class="grid grid-cols-2 gap-2">
+            <input type="text" value="${escapeHtml(p.badge)}" data-pr-badge="${i}" placeholder="Badge text" class="ed-input" />
+            <input type="text" value="${escapeHtml(p.previewStatus)}" data-pr-status="${i}" placeholder="Preview status (e.g. Preview)" class="ed-input" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <select data-pr-grad="${i}" class="ed-input">
+              ${GRADIENTS.map(g => `<option value="${g.value}" ${p.gradient === g.value ? 'selected' : ''}>${g.label}</option>`).join('')}
+            </select>
+            <input type="url" value="${escapeHtml(p.thumbnailUrl || '')}" data-pr-thumb="${i}" placeholder="Thumbnail URL (optional)" class="ed-input" />
+          </div>
+          <textarea rows="2" data-pr-desc="${i}" placeholder="Description" class="ed-input">${escapeHtml(p.desc)}</textarea>
+          <input type="text" value="${escapeHtml((p.stack || []).join(', '))}" data-pr-stack="${i}" placeholder="Stack (comma-separated)" class="ed-input" />
+          <input type="text" value="${escapeHtml((p.tags || []).join(', '))}" data-pr-tags="${i}" placeholder="Filter tags (comma-separated)" class="ed-input" />
+          <div class="grid grid-cols-2 gap-2">
+            <input type="url" value="${escapeHtml(p.liveUrl)}" data-pr-live="${i}" placeholder="Live Demo URL" class="ed-input" />
+            <input type="text" value="${escapeHtml(p.liveLabel || 'View Live')}" data-pr-live-label="${i}" placeholder="Live button label" class="ed-input" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <input type="url" value="${escapeHtml(p.repoUrl)}" data-pr-repo="${i}" placeholder="GitHub Repo URL" class="ed-input" />
+            <input type="text" value="${escapeHtml(p.repoLabel || 'Source')}" data-pr-repo-label="${i}" placeholder="Source button label" class="ed-input" />
+          </div>
+          <div class="flex items-center gap-4 pt-1 text-xs text-zinc-300">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+              <input type="checkbox" data-pr-show-live="${i}" ${p.showLive !== false ? 'checked' : ''} class="accent-emerald-500" />
+              <span>Show Live Button</span>
+            </label>
+            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+              <input type="checkbox" data-pr-show-repo="${i}" ${p.showRepo !== false ? 'checked' : ''} class="accent-emerald-500" />
+              <span>Show Source Button</span>
+            </label>
+          </div>
+        </div>
+      `).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function syncDraftFromInputs() {
+      if (!draft) return;
+      draft.livePreview = document.getElementById('inp-live-preview').checked;
+      draft.firstName = document.getElementById('inp-first').value.trim() || 'Your';
+      draft.lastName = document.getElementById('inp-last').value.trim() || 'Name';
+      draft.domain = document.getElementById('inp-domain').value.trim() || 'yourname.dev';
+      draft.status = document.getElementById('inp-status').value.trim() || 'Available';
+      draft.badge = document.getElementById('inp-badge').value.trim() || DEFAULT_STATE.badge;
+      const rolesRaw = document.getElementById('inp-roles').value.split(',').map(s => s.trim()).filter(Boolean);
+      draft.roles = rolesRaw.length ? rolesRaw : ['Developer'];
+      draft.summary = document.getElementById('inp-summary').value.trim();
+      draft.email = document.getElementById('inp-email').value.trim() || 'you@example.com';
+      draft.githubUrl = document.getElementById('inp-github').value.trim();
+      draft.linkedinUrl = document.getElementById('inp-linkedin').value.trim();
+      draft.resumeUrl = document.getElementById('inp-resume').value.trim();
+
+      // About
+      draft.aboutEyebrow = document.getElementById('inp-about-eyebrow').value.trim() || 'Background';
+      draft.aboutHeading = document.getElementById('inp-about-heading').value.trim() || 'About me';
+      draft.aboutParagraphs = document.getElementById('inp-about-paras').value
+        .split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
+      draft.showAboutCards = document.getElementById('inp-show-cards').checked;
+      draft.aboutCards.forEach((c, i) => {
+        c.label = document.querySelector(`[data-card-label="${i}"]`)?.value.trim() || '';
+        c.icon = document.querySelector(`[data-card-icon="${i}"]`)?.value || 'sparkles';
+        c.title = document.querySelector(`[data-card-title="${i}"]`)?.value.trim() || '';
+        c.sub = document.querySelector(`[data-card-sub="${i}"]`)?.value.trim() || '';
+      });
+      draft.showExperiments = document.getElementById('inp-show-experiments').checked;
+      draft.experimentsHeading = document.getElementById('inp-exp-heading').value.trim() || 'Current Experiments';
+      draft.experimentsBadge = document.getElementById('inp-exp-badge').value.trim() || 'Active';
+      draft.experiments.forEach((item, i) => {
+        const t = document.querySelector(`[data-exp-title="${i}"]`);
+        const d = document.querySelector(`[data-exp-desc="${i}"]`);
+        if (t) item.title = t.value.trim();
+        if (d) item.desc = d.value.trim();
+      });
+
+      // Timeline
+      draft.timelineEyebrow = document.getElementById('inp-timeline-eyebrow').value.trim() || 'Timeline';
+      draft.timelineHeading = document.getElementById('inp-timeline-heading').value.trim() || 'Experience & Education';
+      draft.timeline.forEach((item, i) => {
+        item.tag = document.querySelector(`[data-tl-tag="${i}"]`)?.value.trim() || '';
+        item.accent = document.querySelector(`[data-tl-accent="${i}"]`)?.value || 'emerald';
+        item.period = document.querySelector(`[data-tl-period="${i}"]`)?.value.trim() || '';
+        item.location = document.querySelector(`[data-tl-location="${i}"]`)?.value.trim() || '';
+        item.role = document.querySelector(`[data-tl-role="${i}"]`)?.value.trim() || '';
+        item.org = document.querySelector(`[data-tl-org="${i}"]`)?.value.trim() || '';
+        item.linkUrl = document.querySelector(`[data-tl-link-url="${i}"]`)?.value.trim() || '';
+        item.linkLabel = document.querySelector(`[data-tl-link-label="${i}"]`)?.value.trim() || '';
+        item.desc = document.querySelector(`[data-tl-desc="${i}"]`)?.value.trim() || '';
+        item.bullets = (document.querySelector(`[data-tl-bullets="${i}"]`)?.value || '')
+          .split('\n').map(s => s.trim()).filter(Boolean);
+      });
+
+      // Skills
+      draft.skillsEyebrow = document.getElementById('inp-skills-eyebrow').value.trim() || 'Toolkit';
+      draft.skillsHeading = document.getElementById('inp-skills-heading').value.trim() || 'Tech Stack & Skills';
+      draft.skillsCols = document.getElementById('inp-skills-cols').value || '3';
+      draft.skills.forEach((item, i) => {
+        item.category = document.querySelector(`[data-sk-cat="${i}"]`)?.value.trim() || '';
+        item.icon = document.querySelector(`[data-sk-icon="${i}"]`)?.value || 'code-2';
+        item.subtitle = document.querySelector(`[data-sk-sub="${i}"]`)?.value.trim() || '';
+        const raw = document.querySelector(`[data-sk-items="${i}"]`)?.value || '';
+        item.items = raw.split(',').map(s => s.trim()).filter(Boolean);
+      });
+
+      // Projects
+      draft.projectsEyebrow = document.getElementById('inp-projects-eyebrow').value.trim() || 'Work';
+      draft.projectsHeading = document.getElementById('inp-projects-heading').value.trim() || 'Projects & Builds';
+      const pf = document.getElementById('inp-project-filters').value.split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+      draft.projectFilters = pf.length ? pf : ['featured', 'web', 'systems'];
+      draft.projects.forEach((p, i) => {
+        p.title = document.querySelector(`[data-pr-title="${i}"]`)?.value.trim() || '';
+        p.badge = document.querySelector(`[data-pr-badge="${i}"]`)?.value.trim() || '';
+        p.previewStatus = document.querySelector(`[data-pr-status="${i}"]`)?.value.trim() || '';
+        p.gradient = document.querySelector(`[data-pr-grad="${i}"]`)?.value || GRADIENTS[0].value;
+        p.thumbnailUrl = document.querySelector(`[data-pr-thumb="${i}"]`)?.value.trim() || '';
+        p.desc = document.querySelector(`[data-pr-desc="${i}"]`)?.value.trim() || '';
+        p.stack = (document.querySelector(`[data-pr-stack="${i}"]`)?.value || '').split(',').map(s => s.trim()).filter(Boolean);
+        p.tags = (document.querySelector(`[data-pr-tags="${i}"]`)?.value || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
+        p.liveUrl = document.querySelector(`[data-pr-live="${i}"]`)?.value.trim() || '';
+        p.liveLabel = document.querySelector(`[data-pr-live-label="${i}"]`)?.value.trim() || 'View Live';
+        p.repoUrl = document.querySelector(`[data-pr-repo="${i}"]`)?.value.trim() || '';
+        p.repoLabel = document.querySelector(`[data-pr-repo-label="${i}"]`)?.value.trim() || 'Source';
+        const showLiveEl = document.querySelector(`[data-pr-show-live="${i}"]`);
+        const showRepoEl = document.querySelector(`[data-pr-show-repo="${i}"]`);
+        p.showLive = showLiveEl ? showLiveEl.checked : true;
+        p.showRepo = showRepoEl ? showRepoEl.checked : true;
+      });
+    }
+
+    function applyLiveIfEnabled() {
+      if (!draft || !draft.livePreview) return;
+      syncDraftFromInputs();
+      state = structuredClone(draft);
+      saveState();
+      renderAll();
+    }
+
+    document.getElementById('editor-form').addEventListener('input', applyLiveIfEnabled);
+    document.getElementById('editor-form').addEventListener('change', (e) => {
+      if (e.target.id === 'inp-live-preview') {
+        draft.livePreview = e.target.checked;
+        state.livePreview = e.target.checked;
+        saveState();
+        if (e.target.checked) applyLiveIfEnabled();
+      } else {
+        applyLiveIfEnabled();
+      }
+    });
+
+    window.removeItem = function(key, index) {
+      syncDraftFromInputs();
+      draft[key].splice(index, 1);
+      renderEditorLists();
+      applyLiveIfEnabled();
+    };
+
+    window.moveItem = function(key, index, delta) {
+      syncDraftFromInputs();
+      const arr = draft[key];
+      const next = index + delta;
+      if (!arr || next < 0 || next >= arr.length) return;
+      const [moved] = arr.splice(index, 1);
+      arr.splice(next, 0, moved);
+      renderEditorLists();
+      applyLiveIfEnabled();
+    };
+
+    window.duplicateProject = function(index) {
+      syncDraftFromInputs();
+      const orig = draft.projects[index];
+      if (!orig) return;
+      const copy = structuredClone(orig);
+      copy.id = 'proj-' + Date.now();
+      copy.title = (orig.title || 'Project') + ' (Copy)';
+      draft.projects.splice(index + 1, 0, copy);
+      renderEditorLists();
+      applyLiveIfEnabled();
+    };
+
+    document.getElementById('add-exp-btn').addEventListener('click', () => {
+      syncDraftFromInputs();
+      draft.experiments.push({ title: 'New Experiment', desc: 'Short description.' });
+      renderEditorLists();
+      applyLiveIfEnabled();
+    });
+    document.getElementById('add-timeline-btn').addEventListener('click', () => {
+      syncDraftFromInputs();
+      draft.timeline.unshift({
+        tag: 'Experience',
+        accent: 'emerald',
+        period: 'Year – Present',
+        role: 'New Role',
+        org: 'Organization',
+        location: '',
+        linkUrl: '',
+        linkLabel: '',
+        desc: 'What you built or learned.',
+        bullets: []
+      });
+      renderEditorLists();
+      applyLiveIfEnabled();
+    });
+    document.getElementById('add-skill-btn').addEventListener('click', () => {
+      syncDraftFromInputs();
+      draft.skills.push({ category: 'New Group', icon: 'layers', subtitle: '', items: ['Skill 1', 'Skill 2'] });
+      renderEditorLists();
+      applyLiveIfEnabled();
+    });
+    document.getElementById('add-project-btn').addEventListener('click', () => {
+      syncDraftFromInputs();
+      draft.projects.push({
+        id: 'proj-' + Date.now(),
+        tags: ['web'],
+        badge: 'New Build',
+        previewStatus: 'Preview',
+        title: 'New Project',
+        desc: 'Describe what it does and why you built it.',
+        stack: ['HTML', 'JavaScript'],
+        gradient: GRADIENTS[0].value,
+        thumbnailUrl: '',
+        liveUrl: '',
+        liveLabel: 'View Live',
+        showLive: true,
+        repoUrl: '',
+        repoLabel: 'Source',
+        showRepo: true
+      });
+      renderEditorLists();
+      applyLiveIfEnabled();
+    });
+
+    function populateEditorFields() {
+      document.getElementById('inp-live-preview').checked = Boolean(draft.livePreview);
+      document.getElementById('inp-first').value = draft.firstName;
+      document.getElementById('inp-last').value = draft.lastName;
+      document.getElementById('inp-domain').value = draft.domain;
+      document.getElementById('inp-status').value = draft.status;
+      document.getElementById('inp-badge').value = draft.badge;
+      document.getElementById('inp-roles').value = draft.roles.join(', ');
+      document.getElementById('inp-summary').value = draft.summary;
+      document.getElementById('inp-email').value = draft.email;
+      document.getElementById('inp-github').value = draft.githubUrl;
+      document.getElementById('inp-linkedin').value = draft.linkedinUrl;
+      document.getElementById('inp-resume').value = draft.resumeUrl;
+
+      document.getElementById('inp-about-eyebrow').value = draft.aboutEyebrow;
+      document.getElementById('inp-about-heading').value = draft.aboutHeading;
+      document.getElementById('inp-about-paras').value = draft.aboutParagraphs.join('\n\n');
+      document.getElementById('inp-show-cards').checked = draft.showAboutCards !== false;
+      document.getElementById('inp-show-experiments').checked = draft.showExperiments !== false;
+      document.getElementById('inp-exp-heading').value = draft.experimentsHeading;
+      document.getElementById('inp-exp-badge').value = draft.experimentsBadge;
+
+      document.getElementById('inp-timeline-eyebrow').value = draft.timelineEyebrow;
+      document.getElementById('inp-timeline-heading').value = draft.timelineHeading;
+
+      document.getElementById('inp-skills-eyebrow').value = draft.skillsEyebrow;
+      document.getElementById('inp-skills-heading').value = draft.skillsHeading;
+      document.getElementById('inp-skills-cols').value = String(draft.skillsCols || '3');
+
+      document.getElementById('inp-projects-eyebrow').value = draft.projectsEyebrow;
+      document.getElementById('inp-projects-heading').value = draft.projectsHeading;
+      document.getElementById('inp-project-filters').value = (draft.projectFilters || []).join(', ');
+    }
+
+    function openEditor(tab = 'general') {
+      draft = structuredClone(state);
+      populateEditorFields();
+      renderEditorLists();
+      switchEditorTab(tab);
+      document.getElementById('editor-backdrop').classList.remove('hidden');
+    }
+
+    function closeEditor() {
+      document.getElementById('editor-backdrop').classList.add('hidden');
+    }
+
+    document.getElementById('open-editor-btn').addEventListener('click', () => openEditor('general'));
+    document.getElementById('close-editor-btn').addEventListener('click', closeEditor);
+    document.getElementById('editor-backdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'editor-backdrop') closeEditor();
+    });
+
+    // Export / Import JSON Backup
+    document.getElementById('export-json-btn').addEventListener('click', () => {
+      syncDraftFromInputs();
+      const blob = new Blob([JSON.stringify(draft, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'portfolio-backup.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Exported portfolio-backup.json');
+    });
+
+    document.getElementById('import-json-btn').addEventListener('click', () => {
+      document.getElementById('import-json-file').click();
+    });
+
+    document.getElementById('import-json-file').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          draft = normalizeState(parsed);
+          state = structuredClone(draft);
+          saveState();
+          populateEditorFields();
+          renderEditorLists();
+          renderAll();
+          startTyping();
+          showToast('Imported JSON backup!');
+        } catch (err) {
+          showToast('Invalid JSON file');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    document.getElementById('editor-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      syncDraftFromInputs();
+      state = structuredClone(draft);
+      roleIdx = 0;
+      charIdx = 0;
+      isDeleting = false;
+      saveState();
+      renderAll();
+      startTyping();
+      closeEditor();
+      showToast('Portfolio updated!');
+    });
+
+    document.getElementById('reset-defaults-btn').addEventListener('click', () => {
+      state = structuredClone(DEFAULT_STATE);
+      saveState();
+      renderAll();
+      openEditor('general');
+      showToast('Reset to defaults');
+    });
+
+    document.getElementById('download-html-btn').addEventListener('click', () => {
+      const clonedDoc = document.documentElement.cloneNode(true);
+      const serialized = JSON.stringify(state).replace(/</g, '\\u003c');
+      const scripts = clonedDoc.querySelectorAll('script');
+      const mainScript = scripts[scripts.length - 1];
+      if (mainScript) {
+        mainScript.textContent = mainScript.textContent.replace(
+          /const DEFAULT_STATE = [\s\S]*?\n    \};/,
+          `const DEFAULT_STATE = ${serialized};`
+        );
+      }
+      const htmlContent = '<!DOCTYPE html>\n' + clonedDoc.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Downloaded index.html');
+    });
+
+    // Custom Corner-Bracket Cursor
+    (function initCustomCursor() {
+      const isFinePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const dot = document.getElementById('cursor-dot');
+      const bracket = document.getElementById('cursor-bracket');
+      if (!isFinePointer || !dot || !bracket) return;
+
+      document.body.classList.add('has-custom-cursor');
+      let mouseX = -100, mouseY = -100;
+      let bx = -100, by = -100;
+      let rafId = null;
+
+      function animateCursor() {
+        bx += (mouseX - bx) * 0.22;
+        by += (mouseY - by) * 0.22;
+        dot.style.left = mouseX + 'px';
+        dot.style.top = mouseY + 'px';
+        bracket.style.left = bx + 'px';
+        bracket.style.top = by + 'px';
+        rafId = requestAnimationFrame(animateCursor);
+      }
+
+      document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        dot.style.opacity = '1';
+        bracket.style.opacity = '1';
+        if (!rafId) rafId = requestAnimationFrame(animateCursor);
+      });
+
+      document.addEventListener('mouseleave', () => {
+        dot.style.opacity = '0';
+        bracket.style.opacity = '0';
+      });
+
+      document.addEventListener('mousedown', () => bracket.classList.add('is-pressed'));
+      document.addEventListener('mouseup', () => bracket.classList.remove('is-pressed'));
+
+      document.addEventListener('mouseover', (e) => {
+        const interactive = e.target.closest('a, button, input, textarea, select, .glass-card');
+        bracket.classList.toggle('is-hovering', Boolean(interactive));
+      });
+    })();
+
+    renderAll();
+    startTyping();
+  </script>
+</body>
+</html>
